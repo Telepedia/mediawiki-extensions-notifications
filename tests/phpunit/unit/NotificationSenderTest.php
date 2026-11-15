@@ -9,6 +9,7 @@ use Telepedia\Extensions\Beacon\Domain\Notification;
 use Telepedia\Extensions\Beacon\Domain\NotificationLink;
 use Telepedia\Extensions\Beacon\Domain\SourceWiki;
 use Telepedia\Extensions\Beacon\NotificationIconRegistry;
+use Telepedia\Extensions\Beacon\NotificationPurger;
 use Telepedia\Extensions\Beacon\NotificationSender;
 use Telepedia\Extensions\Beacon\NotificationStore;
 use Telepedia\Extensions\Beacon\NotificationTypeRegistry;
@@ -28,6 +29,11 @@ class NotificationSenderTest extends MediaWikiUnitTestCase {
 	 * @var array what the sender passed to the store
 	 */
 	private array $stored = [];
+
+	/**
+	 * @var array the users the sender asked the purger to trim
+	 */
+	private array $trimmed = [];
 
 	private function newSender(): NotificationSender {
 		$presenter = $this->createMock( NotificationPresenter::class );
@@ -69,12 +75,18 @@ class NotificationSenderTest extends MediaWikiUnitTestCase {
 			static fn ( string $name, string $language ) => "https://foo.example.com/icons/$name-$language.svg"
 		);
 
+		$purger = $this->createMock( NotificationPurger::class );
+		$purger->method( 'queueTrim' )->willReturnCallback( function ( array $users ) {
+			$this->trimmed = $users;
+		} );
+
 		return new NotificationSender(
 			$types,
 			$formatterFactory,
 			$store,
 			new SourceWiki( 'foowiki', 'Foo Wiki' ),
-			$icons
+			$icons,
+			$purger
 		);
 	}
 
@@ -122,5 +134,15 @@ class NotificationSenderTest extends MediaWikiUnitTestCase {
 	public function testNoRecipientsSendsNothing(): void {
 		$this->assertSame( 0, $this->newSender()->send( 'reverted', [], new NotificationContext() ) );
 		$this->assertSame( [], $this->stored );
+	}
+
+	public function testRecipientsWhoWereSentOneAreQueuedForTrimming(): void {
+		$this->newSender()->send(
+			'reverted',
+			[ new UserIdentityValue( 1, 'John Appleseed' ), new UserIdentityValue( 3, 'Jane Doe' ) ],
+			new NotificationContext()
+		);
+
+		$this->assertSame( [ 1, 3 ], array_map( static fn ( $user ) => $user->getId(), $this->trimmed ) );
 	}
 }
