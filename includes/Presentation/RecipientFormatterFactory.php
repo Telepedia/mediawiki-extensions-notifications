@@ -23,7 +23,8 @@ class RecipientFormatterFactory {
 
 		return new RecipientFormatter(
 			$language,
-			$this->messageFormatterFactory->getTextFormatter( $language )
+			$this->messageFormatterFactory->getTextFormatter( $language ),
+			$recipient
 		);
 	}
 }

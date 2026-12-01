@@ -148,8 +148,14 @@
 		"Beacon": "MediaWiki\\Config\\GlobalVarConfig::newInstance"
 	},
 	"HookHandlers": {
-		"schema": {
-			"class": "Telepedia\\Extensions\\Beacon\\Hooks\\SchemaHooks"
+		"email": {
+			"class": "Telepedia\\Extensions\\Beacon\\Handlers\\EmailUserHandler",
+			"services": [
+				"TitleFactory",
+				"UserIdentityLookup",
+				"UserIdentityUtils",
+				"Beacon.NotificationSender"
+			]
 		},
 		"preferences": {
 			"class": "Telepedia\\Extensions\\Beacon\\Hooks\\PreferencesHooks",
@@ -165,6 +171,7 @@
 		}
 	},
 	"Hooks": {
+		"EmailUserComplete": "email",
 		"GetPreferences": "preferences",
 		"LoadExtensionSchemaUpdates": "schema",
 		"OutputPageCheckLastModified": "skin",
