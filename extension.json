@@ -229,6 +229,20 @@
 				"UserIdentityUtils",
 				"Beacon.NotificationSender"
 			]
+		},
+		{
+			"events": [
+				"PageLatestRevisionChanged"
+			],
+			"class": "Telepedia\\Extensions\\Beacon\\Handlers\\UserTalkEditHandler",
+			"services": [
+				"TitleFactory",
+				"UserIdentityLookup",
+				"UserIdentityUtils",
+				"PermissionManager",
+				"CommentFormatter",
+				"Beacon.NotificationSender"
+			]
 		}
 	],
 	"attributes": {
@@ -236,6 +250,12 @@
 			"Categories": {
 				"edited-other-users-js": {
 					"label": "beacon-category-edited-other-users-js"
+				},
+				"edited-talk-page": {
+					"label": "beacon-category-edited-talk-page"
+				},
+				"email-user": {
+					"label": "beacon-category-email-user"
 				},
 				"reverted": {
 					"label": "beacon-category-reverted"
@@ -251,6 +271,18 @@
 					"category": "edited-other-users-js",
 					"presenter": {
 						"class": "Telepedia\\Extensions\\Beacon\\Presentation\\UserJsEditPresenter"
+					}
+				},
+				"edited-talk-page": {
+					"category": "edited-talk-page",
+					"presenter": {
+						"class": "Telepedia\\Extensions\\Beacon\\Presentation\\UserTalkEditPresenter"
+					}
+				},
+				"email-user": {
+					"category": "email-user",
+					"presenter": {
+						"class": "Telepedia\\Extensions\\Beacon\\Presentation\\EmailUserPresenter"
 					}
 				},
 				"reverted": {
