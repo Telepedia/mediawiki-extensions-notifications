@@ -163,6 +163,19 @@
 				"Beacon.NotificationCategoryRegistry"
 			]
 		},
+		"rights": {
+			"class": "Telepedia\\Extensions\\Beacon\\Handlers\\UserRightsHandler",
+			"services": [
+				"TitleFactory",
+				"UserIdentityUtils",
+				"CommentFormatter",
+				"MessageCache",
+				"Beacon.NotificationSender"
+			]
+		},
+		"schema": {
+			"class": "Telepedia\\Extensions\\Beacon\\Hooks\\SchemaHooks"
+		},
 		"skin": {
 			"class": "Telepedia\\Extensions\\Beacon\\Hooks\\SkinHooks",
 			"services": [
@@ -176,7 +189,8 @@
 		"LoadExtensionSchemaUpdates": "schema",
 		"OutputPageCheckLastModified": "skin",
 		"SkinTemplateNavigation::Universal": "skin",
-		"UserGetDefaultOptions": "preferences"
+		"UserGetDefaultOptions": "preferences",
+		"UserGroupsChanged": "rights"
 	},
 	"ServiceWiringFiles": [
 		"includes/ServiceWiring.php"
@@ -225,6 +239,9 @@
 				},
 				"reverted": {
 					"label": "beacon-category-reverted"
+				},
+				"user-rights": {
+					"label": "beacon-category-user-rights"
 				}
 			},
 			"Icons": {},
@@ -240,6 +257,12 @@
 					"category": "reverted",
 					"presenter": {
 						"class": "Telepedia\\Extensions\\Beacon\\Presentation\\RevertedPresenter"
+					}
+				},
+				"user-rights": {
+					"category": "user-rights",
+					"presenter": {
+						"class": "Telepedia\\Extensions\\Beacon\\Presentation\\UserRightsPresenter"
 					}
 				}
 			}
