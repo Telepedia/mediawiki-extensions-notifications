@@ -148,6 +148,16 @@
 		"Beacon": "MediaWiki\\Config\\GlobalVarConfig::newInstance"
 	},
 	"HookHandlers": {
+		"block": {
+			"class": "Telepedia\\Extensions\\Beacon\\Handlers\\BlockHandler",
+			"services": [
+				"TitleFactory",
+				"UserIdentityUtils",
+				"CommentFormatter",
+				"DatabaseBlockStore",
+				"Beacon.NotificationSender"
+			]
+		},
 		"email": {
 			"class": "Telepedia\\Extensions\\Beacon\\Handlers\\EmailUserHandler",
 			"services": [
@@ -184,11 +194,13 @@
 		}
 	},
 	"Hooks": {
+		"BlockIpComplete": "block",
 		"EmailUserComplete": "email",
 		"GetPreferences": "preferences",
 		"LoadExtensionSchemaUpdates": "schema",
 		"OutputPageCheckLastModified": "skin",
 		"SkinTemplateNavigation::Universal": "skin",
+		"UnblockUserComplete": "block",
 		"UserGetDefaultOptions": "preferences",
 		"UserGroupsChanged": "rights"
 	},
@@ -248,6 +260,9 @@
 	"attributes": {
 		"Beacon": {
 			"Categories": {
+				"blocked": {
+					"label": "beacon-category-blocked"
+				},
 				"edited-other-users-js": {
 					"label": "beacon-category-edited-other-users-js"
 				},
@@ -267,6 +282,12 @@
 			"Icons": {},
 			"PopoverPlacement": {},
 			"Types": {
+				"blocked": {
+					"category": "blocked",
+					"presenter": {
+						"class": "Telepedia\\Extensions\\Beacon\\Presentation\\BlockPresenter"
+					}
+				},
 				"edited-other-users-js": {
 					"category": "edited-other-users-js",
 					"presenter": {
