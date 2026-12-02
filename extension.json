@@ -257,6 +257,19 @@
 			]
 		}
 	],
+	"NotificationHandlers": [
+		{
+			"types": [
+				"*"
+			],
+			"class": "Telepedia\\Extensions\\Beacon\\Handlers\\CoreNotificationHandler",
+			"services": [
+				"Beacon.NotificationTypeRegistry",
+				"Beacon.NotificationSender",
+				"TitleFactory"
+			]
+		}
+	],
 	"attributes": {
 		"Beacon": {
 			"Categories": {
